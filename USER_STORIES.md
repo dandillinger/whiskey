@@ -1,6 +1,6 @@
 # Washington Whiskeys — User Stories
 
-**Last session (Oct 21, 2026):** file created from the canonical template (Desktop `USER STORIES TEMPLATE/USER_STORIES.md`) for the repo's move out of iCloud (`projects` US-88, Marathon 19). It holds only that work: M1 Move, M2 Git / GitHub, M3 Secrets (US-001–US-012). **Next: M1.**
+**Last session (Oct 21, 2026):** file created from the canonical template (Desktop `USER STORIES TEMPLATE/USER_STORIES.md`) for the repo's move out of iCloud (`projects` US-88, Marathon 19). It holds only that work: M1 Move, M2 Git / GitHub, M3 Secrets (US-001–US-012). **M1–M3 ✅ complete 10/21/2026** (repo at `~/Projects/whiskey`; iCloud copy frozen as `whiskey.MOVED-2026-10-21`). Nothing queued.
 
 ## Marathon 0: Foundation (pre-M1)
 
@@ -50,7 +50,7 @@ The principles and governance rules below are copied unchanged from the canonica
 
 ### Story Status
 
-**Progress (Oct 21, 2026):** M1–M3 written; none started. Every story is autonomous and each marathon ends in an autonomous verification gate (Dan, 10/21/2026: no 🔑 stories and no manual gates for the migration). When a gate passes, the next marathon starts. Permission prompts during a run (`git push`, `rm -rf`, Touch ID) are Dan's approvals on steps the session takes, not manual stories.
+**Progress (Oct 21, 2026):** M1–M3 run and complete; all three gates passed (US-005, US-010, US-012). Every story is autonomous and each marathon ends in an autonomous verification gate (Dan, 10/21/2026: no 🔑 stories and no manual gates for the migration). When a gate passes, the next marathon starts. Permission prompts during a run (`git push`, `rm -rf`, Touch ID) are Dan's approvals on steps the session takes, not manual stories.
 
 | Priority | Story ID | Title | Status | Notes |
 |---|---|---|---|---|
@@ -61,11 +61,11 @@ The principles and governance rules below are copied unchanged from the canonica
 | 5 | US-005 | Verify the move (M1 gate) | ✅ Done | M1 gate |
 | 6 | US-006 | Back up `.git`, clear conflict copies, check integrity | ✅ Done | M2 |
 | 7 | US-007 | Keep this file off the site, then commit | ✅ Done | M2 |
-| 8 | US-008 | Push `main` | 📋 Queue | M2 |
-| 9 | US-009 | Check the public history | 📋 Queue | M2 |
-| 10 | US-010 | Verify git, GitHub and the live site (M2 gate) | 📋 Queue | M2 gate |
-| 11 | US-011 | Prove there are no secrets | 📋 Queue | M3 |
-| 12 | US-012 | Verify the secrets result (M3 gate) | 📋 Queue | M3 gate |
+| 8 | US-008 | Push `main` | ✅ Done | M2 |
+| 9 | US-009 | Check the public history | ✅ Done | M2 |
+| 10 | US-010 | Verify git, GitHub and the live site (M2 gate) | ✅ Done | M2 gate |
+| 11 | US-011 | Prove there are no secrets | ✅ Done | M3 |
+| 12 | US-012 | Verify the secrets result (M3 gate) | ✅ Done | M3 gate |
 
 **Paths:** `ICLOUD` = `~/Library/Mobile Documents/com~apple~CloudDocs/Documents`; `SRC` = `$ICLOUD/whiskey`; `DST` = `~/Projects/whiskey`; `MANIFEST` = `~/Projects/.migration/whiskey/` (outside both copies). Pattern: FamilyDesk M9–M10 and `projects` US-85–87.
 
@@ -180,7 +180,7 @@ The principles and governance rules below are copied unchanged from the canonica
 
 ---
 
-## Marathon 2: Git / GitHub at the New Home 📋 Queue
+## Marathon 2: Git / GitHub at the New Home ✅ Complete (10/21/2026)
 
 All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git again. **Public repo:** a push publishes at once, and anything pushed can be cloned before it is removed. So nothing is pushed until the staged set is scanned, and a history rewrite is a last resort that doesn't recall copies already fetched.
 
@@ -232,7 +232,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 
 **Depends on:** US-006
 
-### User Story US-008: Push `main` 📋 Queue
+### User Story US-008: Push `main` ✅ Done
 **As the** operator  
 **I want** `main` pushed and nothing left on one side only  
 **So that** GitHub is the complete copy
@@ -245,9 +245,11 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 
 **Runs:** autonomous
 
+**Progress (10/21/2026):** Pushed `26047ec..b7987af` (US-007 commit); `main...origin/main` → `0 0`; GitHub branches → `main`. No one-side branches; no force-push.
+
 **Depends on:** US-007
 
-### User Story US-009: Check the public history 📋 Queue
+### User Story US-009: Check the public history ✅ Done
 **As the** operator  
 **I want** the public history checked for secrets and for anything else that shouldn't be public  
 **So that** "safe to be public" is a checked claim
@@ -262,9 +264,11 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 
 **Runs:** autonomous
 
+**Progress (10/21/2026):** `gitleaks git --redact` (42 commits) and `gitleaks dir --redact`: no leaks, exit 0; no `.gitleaksignore` needed. Deleted paths: the same 6 as preflight. Addresses: 33 noreply author+committer (preflight 32 + `b7987af`), 9 web-UI commits with the personal Gmail author / `noreply@github.com` committer, unchanged and not rewritten (recorded only). `git config user.email` at DST = the noreply address. Images: 7 blobs (6 JPG, 1 PNG), as preflight; `mdls` returns null on unindexed extracted blobs, so checked with `sips -g make -g model` (nil) and a byte scan: no EXIF, XMP or GPS block in any (one stray `GPS` byte run inside dry-fly-1200.jpg scan data, not a tag). Blobs over 1 MB: `woodinville-2400.jpg` 2.38 MB (preflight largest) and `dry-fly-2400.jpg` 1.27 MB (preflight named only the largest). No differences needing action.
+
 **Depends on:** US-008
 
-### User Story US-010: Verify git, GitHub and the live site (M2 gate) 📋 Queue
+### User Story US-010: Verify git, GitHub and the live site (M2 gate) ✅ Done
 **As the** operator  
 **I want** the git state and the site checked together  
 **So that** M3 starts from a clean, pushed repo and a working site
@@ -277,11 +281,13 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 
 **Runs:** autonomous · **M2 gate**
 
+**Progress (10/21/2026):** Gate passed: US-006–US-009 ✅; `fsck --no-dangling` exit 0; `main...origin/main` `0 0`; GitHub branches `main`; porcelain empty apart from this file's own progress edits (committed in US-012). Pages build `built` for `b7987af`; `/2026/`, `/2026/dry-fly/`, `/2026/westland/`, `/2026/woodinville/` → 200; `/USER_STORIES.md` and `/README.md` → 404.
+
 **Depends on:** US-009
 
 ---
 
-## Marathon 3: Secrets 📋 Queue
+## Marathon 3: Secrets ✅ Complete (10/21/2026)
 
 Per the `projects` repo's `security/1PASSWORD-API-KEYS.md` and SECURITY-BASELINE §5. A static site with no build secrets, so the marathon proves there is nothing to migrate.
 
@@ -295,7 +301,7 @@ Per the `projects` repo's `security/1PASSWORD-API-KEYS.md` and SECURITY-BASELINE
 ### Completion Criteria
 A scan at `DST` and of the repo's GitHub settings finds no secret; the result is recorded here; no 1Password item is needed.
 
-### User Story US-011: Prove there are no secrets 📋 Queue
+### User Story US-011: Prove there are no secrets ✅ Done
 **As the** operator  
 **I want** "no secrets" shown with evidence  
 **So that** a public repo meets §5 by check, not assumption
@@ -310,9 +316,11 @@ A scan at `DST` and of the repo's GitHub settings finds no secret; the result is
 
 **Runs:** autonomous
 
+**Progress (10/21/2026):** No secrets: 0 files match the secret-name patterns (outside `.git`); `gitleaks dir --redact` and `gitleaks git --redact` exit 0, no leaks; Actions secrets `total_count` 0; webhooks 0; no `.github/`. No 1Password item or Keychain entry created.
+
 **Depends on:** US-010
 
-### User Story US-012: Verify the secrets result (M3 gate) 📋 Queue
+### User Story US-012: Verify the secrets result (M3 gate) ✅ Done
 **As the** operator  
 **I want** the migration's last gate closed  
 **So that** `projects` US-89 can move to the next repo
@@ -323,5 +331,7 @@ A scan at `DST` and of the repo's GitHub settings finds no secret; the result is
 - US-005, US-010 and US-012 ✅ in this file and the Story Status table, committed and pushed (the file stays excluded from the site)
 
 **Runs:** autonomous · **M3 gate**
+
+**Progress (10/21/2026):** Gate passed: US-011 ✅; US-005, US-010, US-012 ✅ here and in the table; committed and pushed (`main` `0 0`, porcelain empty); `/2026/` → 200 after the Pages build; `/USER_STORIES.md` still 404.
 
 **Depends on:** US-011
