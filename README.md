@@ -14,7 +14,7 @@ Pages are Markdown with front matter. GitHub Pages renders them with the layouts
 in about a minute.
 
 **This repo is public.** Only finished page copy goes here. Drafts, research and the
-brief stay in `~/Documents/wawild/writing/`.
+brief stay in `~/Projects/wawild/writing/`.
 
 ## Each year
 

@@ -4,3 +4,4 @@ permalink: pretty
 exclude:
   - print
   - README.md
+  - USER_STORIES.md
