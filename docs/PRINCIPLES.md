@@ -49,3 +49,5 @@ The principles and governance rules below are copied unchanged from the canonica
 ### Story Status
 
 **Progress (Oct 21, 2026):** M1–M3 run and complete; all three gates passed (US-005, US-010, US-012). Every story is autonomous and each marathon ends in an autonomous verification gate (Dan, 10/21/2026: no 🔑 stories and no manual gates for the migration). When a gate passes, the next marathon starts. Permission prompts during a run (`git push`, `rm -rf`, Touch ID) are Dan's approvals on steps the session takes, not manual stories.
+
+**Finished marathons** (2026-11-29, projects:US-381): closed marathons move from `USER_STORIES.md` to `USER_STORIES_DONE.md` 30 days after closing, so a search for a story ID reads both files.

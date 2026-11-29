@@ -7,7 +7,7 @@
 Pages for Dan's silent auction lot at Washington Wild's Wild Night Out, one year at a time.
 Jekyll, served by GitHub Pages from `main` at https://whiskey.dandillinger.com. How the
 pages are built, the yearly steps and the hosting runbook are in `README.md`; the stories are
-in `USER_STORIES.md` (repo key `whiskey`).
+in `USER_STORIES.md` (repo key `whiskey`) and its finished marathons in `USER_STORIES_DONE.md`.
 
 ## Boundaries
 

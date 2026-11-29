@@ -14,7 +14,7 @@ build the index. Active; 2026 is Washington Whiskeys.
 ## Where to look
 
 In priority order:
-- `USER_STORIES.md`: the backlog and deadlines. `README.md`: how the pages are built.
+- `USER_STORIES.md`: the backlog and deadlines; `USER_STORIES_DONE.md`: finished marathons (a story ID can be in either). `README.md`: how the pages are built.
 - `2026/`: this year's lot page and one page per bottle (`westland.md`, `woodinville.md`, `dry-fly.md`).
 - `_layouts/`, `_includes/`, `_template/`, `print/`, `qr/`: the site machinery.
 

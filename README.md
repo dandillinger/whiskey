@@ -18,6 +18,15 @@ in about a minute.
 **This repo is public.** Only finished page copy goes here. Drafts, research and the
 brief stay in `~/Projects/wawild/writing/`.
 
+## Stories
+
+| File | What |
+|------|------|
+| `USER_STORIES.md` | Current work (repo key `whiskey`) |
+| `USER_STORIES_DONE.md` | Finished marathons |
+
+Closed marathons move to USER_STORIES_DONE.md 30 days after closing (~/Projects/projects/standards/STORIES.md §5). Both files are kept out of the site build (`_config.yml`).
+
 ## Each year
 
 1. `mkdir YYYY`, then copy `_template/index.md` to `YYYY/index.md` and
