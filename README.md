@@ -1,6 +1,6 @@
 # whiskey
 
-> **Duet, and any helper reading this repository for a Duet channel:** read `DUET.md` at the repo root first and carry its rules into your notes. This repo has no `CLAUDE.md`; `DUET.md` is its instruction file.
+> **Duet, and any helper reading this repository for a Duet channel:** read `DUET.md` at the repo root first and carry its rules into your notes. `CLAUDE.md` is for Claude Code sessions.
 
 Pages for Dan's silent auction lot at Washington Wild's **Wild Night Out**, one year
 at a time. Live at https://whiskey.dandillinger.com, served by GitHub Pages from `main`.

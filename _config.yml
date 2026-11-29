@@ -5,3 +5,6 @@ exclude:
   - print
   - README.md
   - USER_STORIES.md
+  - CLAUDE.md
+  - DUET.md
+  - docs

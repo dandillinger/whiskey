@@ -1,77 +1,17 @@
-# Washington Whiskeys — User Stories
+# User Stories — whiskey
 
-**Last session (Oct 21, 2026):** file created from the canonical template (Desktop `USER STORIES TEMPLATE/USER_STORIES.md`) for the repo's move out of iCloud (`projects` US-88, Marathon 19). It holds only that work: M1 Move, M2 Git / GitHub, M3 Secrets (US-001–US-012). **M1–M3 ✅ complete 10/21/2026** (repo at `~/Projects/whiskey`; iCloud copy frozen as `whiskey.MOVED-2026-10-21`). Nothing queued.
+**Repo key:** whiskey · **Next free ID:** US-013 · **Format:** ~/Projects/projects/standards/STORIES.md
+**Status as of 2026-11-28:** no open work; the move out of iCloud (Marathons 1–3, US-001 to US-012) finished 10/21/2026. Site work is tracked in maindesk Marathon 31; copy and research live in `wawild/writing/`.
 
-## Marathon 0: Foundation (pre-M1)
+**Legend:** 📋 Queue · 🚧 In progress · ✅ Done · ❌ Dropped · ⏸ Deferred · ➡️ Moved
 
-### Project Context
+**Principles:** the project context, development principles and governance rules once copied into this file are in [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md).
 
-Jekyll site for the Washington Wild auction lot, one year at a time, served by GitHub Pages at `https://whiskey.dandillinger.com/` from `main` (custom domain in `CNAME`, HTTPS enforced). **This repo is public**: everything committed here, this file included, is world-readable, so no story writes a secret, a private path's contents or an audit finding into it. Site work is tracked in maindesk Epic 31; copy and research live in `wawild/writing/`.
+# epic:garnet — Repo homes and git hygiene: moves to `~/Projects`, git and GitHub gates, hooks, frozen copies
 
-The principles and governance rules below are copied unchanged from the canonical template. Several are written for deployed Railway apps and don't apply to a static Pages site; they stay so the rules match the template. The template's "Instructions for AI: Railway CLI Access" section is left out: this repo has no Railway project.
-
-### AI-led Development Principles
-
-1. **Data persistence** — All data, settings, and auth must persist across sessions and redeploys. Use Railway volumes for SQLite; databases for operating data; env vars for secrets. No ephemeral storage for production state.
-2. **Operating data in DB** — Keep operating data in databases, not in repo or code. Migrate file-based storage (grade JSON, audit logs, parsing logs) to DB. Repo holds config and code only.
-3. **No app writes to repo** — Apps and scripts must not write to repo paths (e.g. `docs/operational/`). Generated artifacts (retrieval logs, rule-candidates, whitelist-candidates) go to volume-backed storage or DB, not into the repo.
-4. **Railway CLI first** — Prefer Railway CLI (`railway run`, `railway link`, `railway logs`, `railway variables`) over dashboard for operations when possible. Scripts and runbooks should use CLI commands.
-5. **Runbooks for operations** — Document operational procedures (e.g. token refresh, backup/restore) in runbooks under `docs/operational/`. Link from user stories when relevant.
-6. **Audit before reimport** — Before reimport or bulk reprocess, audit the log/source against the persistent database to detect drift and inconsistencies.
-7. **Development workflow** — Design in Chat → User Stories → Plan Marathon → Marathon Preflight Checks (AI validates Railway readiness via CLI: `railway status`, `railway variables`, `railway volume list`) → Code in Terminal → Update User Stories with Progress → Repeat.
-8. **Practical tests per feature** — For every feature, add practical tests to `docs/application/PRACTICAL_TESTING_GUIDE.md`.
-9. **Stories and marathons only** — No phases; organize work as stories within marathons.
-10. **Deploy and configure in same story** — Any story that adds automation, schedulers, or env-configurable features is not complete until: (1) code merged and deployed, (2) required env vars set in Railway production, (3) feature verified live (e.g. curl status endpoint). Do not split "build" and "configure in production" into separate stories. No deferred enablement.
-11. **Acceptance Criteria Must Be Verifiable in Production** — "Done" requires production verification, not just code merged. Include specific verification steps: curl commands, Railway CLI checks, database queries. No "implementation complete" without "behavior validated in production".
-12. **No Stub Methods** — Stories cannot be marked complete with stub/placeholder implementations. If persistence is in scope, actual DB writes required. Red flags: `// TODO`, `return null`, `throw new Error('Not implemented')`.
-13. **Data Migration Trilogy Pattern** — Migration story: Move historical data (script + verification). Runtime story: Change application code. Validation story: Verify both old and new data work. Example: US-211 should have included production execution, not just script creation.
-14. **Validate Incrementally, Not at Marathon End** — Validation after each major change, not deferred to completion story. Acceptance criteria include "verify in production" step. Anti-pattern: "We'll test everything in the completion story".
-15. **AI Behavior Must Be Tested** — Test with real production data. Verify schema conformance (not just prompt instructions). Add post-processing validation/enforcement. Include negative cases.
-16. **Dev/Prod Parity Verification** — Scripts must run in both dev and production. "Done" requires production database verification. Use Railway CLI: `railway run sqlite3 data/foo.db "SELECT COUNT(*)..."`.
-17. **Rule Effectiveness Testing** — Verify rule matches expected inputs (not just "no errors"). Test against production email corpus. Include match count in acceptance criteria.
-
-**Motivation:** Analysis of M0-M21 revealed 35+ fix stories. Key examples: US-206 (done without validation), US-211 (script created but not run), US-107 (dev-only execution), US-214 (validation revealed 4 incomplete stories). See US-223-227 for specific cases.
-
-### Story Governance (Canonical Rules)
-
-1. Priority order is authoritative and must be maintained in strict sequence.
-2. `Priority` is positional (1..N) and must be renumbered after any reorder.
-3. Each story has an immutable `Story ID` (`US-###`) that never changes.
-4. Dependencies and cross-references must use immutable `Story ID`, not priority number.
-5. If priorities change, update the priority list first, then update affected story details.
-6. Automation/config stories include production enablement — If a story introduces env vars that enable a feature (e.g. ONGOING_IMPORT_ENABLED, PLAN_SCHEDULER_ENABLED), acceptance criteria must include: set vars in Railway via CLI, redeploy, verify via status endpoint. Story is incomplete until production is configured.
-
-**Automation story checklist (must be in acceptance criteria):**
-- Code merged; Railway auto-deploys from main
-- Env vars set: `railway variables --set "KEY=value"` from correct service directory
-- Redeploy if vars changed after last deploy: `railway redeploy -y`
-- Verify: curl the feature's status endpoint (e.g. /api/email-processor/ongoing-import/status)
-- Script execution: If story creates backfill/migration/audit script, AC must include production execution + verification
-
-### Story Status
-
-**Progress (Oct 21, 2026):** M1–M3 run and complete; all three gates passed (US-005, US-010, US-012). Every story is autonomous and each marathon ends in an autonomous verification gate (Dan, 10/21/2026: no 🔑 stories and no manual gates for the migration). When a gate passes, the next marathon starts. Permission prompts during a run (`git push`, `rm -rf`, Touch ID) are Dan's approvals on steps the session takes, not manual stories.
-
-| Priority | Story ID | Title | Status | Notes |
-|---|---|---|---|---|
-| 1 | US-001 | Pre-move manifest | ✅ Done | M1 |
-| 2 | US-002 | Copy to ~/Projects and prove parity | ✅ Done | M1 |
-| 3 | US-003 | Repoint path references | ✅ Done | M1 |
-| 4 | US-004 | Freeze the iCloud original | ✅ Done | M1 |
-| 5 | US-005 | Verify the move (M1 gate) | ✅ Done | M1 gate |
-| 6 | US-006 | Back up `.git`, clear conflict copies, check integrity | ✅ Done | M2 |
-| 7 | US-007 | Keep this file off the site, then commit | ✅ Done | M2 |
-| 8 | US-008 | Push `main` | ✅ Done | M2 |
-| 9 | US-009 | Check the public history | ✅ Done | M2 |
-| 10 | US-010 | Verify git, GitHub and the live site (M2 gate) | ✅ Done | M2 gate |
-| 11 | US-011 | Prove there are no secrets | ✅ Done | M3 |
-| 12 | US-012 | Verify the secrets result (M3 gate) | ✅ Done | M3 gate |
+## Marathon 1 — Move to ~/Projects ✅ Complete (10/21/2026)
 
 **Paths:** `ICLOUD` = `~/Library/Mobile Documents/com~apple~CloudDocs/Documents`; `SRC` = `$ICLOUD/whiskey`; `DST` = `~/Projects/whiskey`; `MANIFEST` = `~/Projects/.migration/whiskey/` (outside both copies). Pattern: FamilyDesk M9–M10 and `projects` US-85–87.
-
----
-
-## Marathon 1: Move to ~/Projects ✅ Complete (10/21/2026)
 
 **Why:** iCloud sync writes ` 2` conflict copies into working trees and `.git`. The repo leaves iCloud; GitHub becomes the only sync. The live site is built by GitHub Pages from `main`, so the move itself doesn't touch it.
 
@@ -92,6 +32,7 @@ The principles and governance rules below are copied unchanged from the canonica
 `DST` is a byte-identical copy of `SRC` (only `.git/index` may differ); git at `DST` reports the HEAD, refs, stash and porcelain in the manifest; the README names `~/Projects/wawild`; the registry work knows the new path; `SRC` is renamed `whiskey.MOVED-<date>`.
 
 ### User Story US-001: Pre-move manifest ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the repo's state written down before anything moves  
 **So that** every post-move check compares against a fixed record
@@ -110,6 +51,7 @@ The principles and governance rules below are copied unchanged from the canonica
 **Depends on:** `projects` US-88
 
 ### User Story US-002: Copy to ~/Projects and prove parity ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** a full copy at `DST` proven identical before the original is frozen  
 **So that** nothing is lost silently
@@ -128,6 +70,7 @@ The principles and governance rules below are copied unchanged from the canonica
 **Depends on:** US-001
 
 ### User Story US-003: Repoint path references ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the README to name the new homes  
 **So that** the hosting runbook points at folders that exist
@@ -147,6 +90,7 @@ The principles and governance rules below are copied unchanged from the canonica
 **Depends on:** US-002
 
 ### User Story US-004: Freeze the iCloud original ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** `SRC` renamed so nothing writes to it  
 **So that** there is one live copy while the fallback still exists
@@ -163,6 +107,7 @@ The principles and governance rules below are copied unchanged from the canonica
 **Depends on:** US-003
 
 ### User Story US-005: Verify the move (M1 gate) ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the move checked end to end before git work starts  
 **So that** M2 runs on a proven copy
@@ -180,7 +125,7 @@ The principles and governance rules below are copied unchanged from the canonica
 
 ---
 
-## Marathon 2: Git / GitHub at the New Home ✅ Complete (10/21/2026)
+## Marathon 2 — Git / GitHub at the New Home ✅ Complete (10/21/2026)
 
 All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git again. **Public repo:** a push publishes at once, and anything pushed can be cloned before it is removed. So nothing is pushed until the staged set is scanned, and a history rewrite is a last resort that doesn't recall copies already fetched.
 
@@ -197,6 +142,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 `.git` backed up; `fsck` clean and `fetch` ok; this file committed and kept off the site; `main` 0/0 with `origin/main`; GitHub branches = `main`; both gitleaks scans clean; the public-history review recorded; the live site still serves every page.
 
 ### User Story US-006: Back up `.git`, clear conflict copies, check integrity ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** a restorable `.git` and a clean object store  
 **So that** later git steps can't damage the only copy
@@ -215,6 +161,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 **Depends on:** US-005
 
 ### User Story US-007: Keep this file off the site, then commit ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** `USER_STORIES.md` excluded from the Jekyll build before it is committed  
 **So that** the backlog isn't served as a page on the auction site
@@ -233,6 +180,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 **Depends on:** US-006
 
 ### User Story US-008: Push `main` ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** `main` pushed and nothing left on one side only  
 **So that** GitHub is the complete copy
@@ -250,6 +198,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 **Depends on:** US-007
 
 ### User Story US-009: Check the public history ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the public history checked for secrets and for anything else that shouldn't be public  
 **So that** "safe to be public" is a checked claim
@@ -269,6 +218,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 **Depends on:** US-008
 
 ### User Story US-010: Verify git, GitHub and the live site (M2 gate) ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the git state and the site checked together  
 **So that** M3 starts from a clean, pushed repo and a working site
@@ -287,7 +237,7 @@ All work at `DST`. The frozen `whiskey.MOVED-<date>` is never touched by git aga
 
 ---
 
-## Marathon 3: Secrets ✅ Complete (10/21/2026)
+## Marathon 3 — Secrets ✅ Complete (10/21/2026)
 
 Per the `projects` repo's `security/1PASSWORD-API-KEYS.md` and SECURITY-BASELINE §5. A static site with no build secrets, so the marathon proves there is nothing to migrate.
 
@@ -302,6 +252,7 @@ Per the `projects` repo's `security/1PASSWORD-API-KEYS.md` and SECURITY-BASELINE
 A scan at `DST` and of the repo's GitHub settings finds no secret; the result is recorded here; no 1Password item is needed.
 
 ### User Story US-011: Prove there are no secrets ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** "no secrets" shown with evidence  
 **So that** a public repo meets §5 by check, not assumption
@@ -321,6 +272,7 @@ A scan at `DST` and of the repo's GitHub settings finds no secret; the result is
 **Depends on:** US-010
 
 ### User Story US-012: Verify the secrets result (M3 gate) ✅ Done
+**Epic:** epic:garnet
 **As the** operator  
 **I want** the migration's last gate closed  
 **So that** `projects` US-89 can move to the next repo
