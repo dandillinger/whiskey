@@ -32,6 +32,8 @@ so nothing private belongs in a draft either. If a question needs them, say so a
 
 ## What you never do
 
+- Write to anything under `Project-Data/Whiskey/` in OneDrive, except a file Dan tells you, in the
+  channel, to put there: name its path in the channel, and a Claude Code session registers it.
 - Keep anything durable in the channel's shared files. They are scratch: a copy left there is
   deleted the day it reaches the repo.
 - Send, post, publish or reply to anyone, in any connected app, without asking first.
