@@ -1,5 +1,7 @@
 # DUET.md — Whiskey
 
+**Dormant (2026-11-28):** no Duet channel is connected to this repo yet. This file is kept ready for one (projects:US-362).
+
 For Claude Duet channels connected to this repository. This repo has no root `CLAUDE.md`;
 this is its only instruction file. Read it first, every time.
 
