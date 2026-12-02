@@ -2,7 +2,7 @@
 
 **Repo key:** whiskey · **Next free ID:** US-019 · **Format:** ~/Projects/projects/standards/STORIES.md · **Finished marathons:** `USER_STORIES_DONE.md`
 **Status as of 2026-12-02:** Marathon 4 (discoverability) opened (Dan, 2026-12-02), next US-013. The move out of iCloud (Marathons 1–3, US-001 to US-012) finished 10/21/2026 and is in [`USER_STORIES_DONE.md`](USER_STORIES_DONE.md). The 2026 site build was tracked in maindesk Marathons 31 and 56; discoverability work lives here. Copy and research live in `wawild/writing/`.
-- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:nutmeg`): 0/6 done, next US-013
+- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 0/6 done, next US-013; part of the dandillinger.com sites launch (projects Marathon 100)
 
 **Legend:** 📋 Queue · 🚧 In progress · ✅ Done · ❌ Dropped · ⏸ Deferred · ➡️ Moved
 
@@ -22,7 +22,7 @@
 
 **Archived 2026-11-29 (projects:US-381):** the public repo proven to hold no secrets; 2 ✅ (US-011 to US-012), closed 2026-10-21. Full text in [`USER_STORIES_DONE.md`](USER_STORIES_DONE.md).
 
-# epic:nutmeg — Hobby apps: D&D and whiskey (Dead Discovery split out to `epic:sorrel`, US-357)
+# epic:willow — The dandillinger.com sites: dandillinger.com, blog., apps. and whiskey.: build, discoverability, launch
 
 ## Marathon 4 — Discoverability: search, link previews and AI readers 📋 Queue
 
@@ -30,7 +30,7 @@
 
 ### US-013 — robots.txt and a sitemap
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** autonomous
 **Depends on:** —
 
@@ -42,7 +42,7 @@
 
 ### US-014 — Head tags: description, canonical, link previews
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** autonomous; Dan approves each description
 **Depends on:** —
 
@@ -56,7 +56,7 @@
 
 ### US-015 — Alt text on every photo
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** autonomous; Dan approves the wording
 **Depends on:** —
 
@@ -69,7 +69,7 @@
 
 ### US-016 — Byline, dates and structured data on bottle pages
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** autonomous
 **Depends on:** US-014
 
@@ -82,7 +82,7 @@
 
 ### US-017 — Sources linked for figures and claims
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** autonomous research; 🔑 Dan approves every link before it goes in
 **Depends on:** —
 
@@ -94,7 +94,7 @@
 
 ### US-018 — 🔑 Search Console, and links from the blog
 **Status:** 📋 Queue
-**Epic:** epic:nutmeg
+**Epic:** epic:willow
 **Runs:** 🔑 Dan in Search Console; the rest autonomous
 **Depends on:** US-013, Dan's go to push
 
