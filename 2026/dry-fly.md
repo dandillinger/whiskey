@@ -3,6 +3,8 @@ layout: bottle
 year: 2026
 order: 3
 draft: false
+date: 2026-09-30
+description: "Dry Fly Straight Triticale Whiskey, from Spokane: the ecosystems on the drive into town, the Ice Age floods, and the Spokane River. Part of a Washington Wild auction lot."
 title: Dry Fly Straight Triticale Whiskey
 place: Spokane
 hero: /assets/img/2026/dry-fly

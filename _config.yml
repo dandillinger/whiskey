@@ -1,5 +1,14 @@
 title: Washington Whiskeys
 description: A Washington Wild auction lot, one year at a time.
+url: https://whiskey.dandillinger.com
+author:
+  name: Dan Dillinger
+  url: https://dandillinger.com
+# Link preview for pages without their own (home); 1200x630 (whiskey:US-014)
+og_image: /assets/img/og.jpg
+og_image_alt: Three Washington landscapes side by side - Puget Sound at Discovery Park, ponderosa pines near Spokane, Mount Index through redcedar and hemlock
+plugins:
+  - jekyll-sitemap
 permalink: pretty
 exclude:
   - print

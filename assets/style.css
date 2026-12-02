@@ -72,6 +72,9 @@ h1 {
   font-size: clamp(2.75rem, 9vw, 4.75rem);
 }
 .place { margin: .6rem 0 2rem; font-size: 1.25rem; color: var(--muted); }
+.place:has(+ .byline) { margin-bottom: .4rem; }
+.byline { margin: 0 0 2rem; font-size: .9rem; color: var(--muted); }
+.byline a { color: inherit; }
 
 /* Body copy; ### headings in copy become section labels */
 .prose p { margin: 0 0 1.15em; }

@@ -2,6 +2,7 @@
 layout: lot
 year: YYYY
 draft: true
+sitemap: false
 title: 
 place_line: 
 event: Wild Night Out

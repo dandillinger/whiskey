@@ -3,6 +3,8 @@ layout: bottle
 year: 2026
 order: 1
 draft: false
+date: 2026-09-30
+description: "Westland Flagship American Single Malt, from Seattle: how ice shaped Puget Sound, the Cedar River's clean water, and the way home for salmon. Part of a Washington Wild auction lot."
 title: Westland Flagship American Single Malt
 place: Seattle
 bottle: Westland Flagship American Single Malt Whiskey, 700ml

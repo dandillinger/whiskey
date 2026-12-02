@@ -34,7 +34,7 @@ Closed marathons move to USER_STORIES_DONE.md 30 days after closing (~/Projects/
 2. Fill in the front matter: `year` on every file, `order` for the bottle sequence,
    and the event date, value and donor on the lot page
 3. Write the copy under the front matter, applying `wawild/writing/HOUSESTYLE.MD`
-4. At launch, delete `draft: true` from each file to drop the `noindex`
+4. At launch, delete `draft: true` and `sitemap: false` from each file, to drop the `noindex` and list the page in the sitemap. Each page also wants a `description` and a `date` (the day it went live), and each bottle page a `hero_alt`; a 1200×630 `<hero>-og.jpg` beside the hero images gives it a link preview (whiskey:US-014)
 5. Make the QR code for that year's card. It goes into `qr/YYYY.svg` for print and `qr/YYYY.png`:
 
    ```sh

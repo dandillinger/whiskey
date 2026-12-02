@@ -3,6 +3,8 @@ layout: bottle
 year: 2026
 order: 2
 draft: false
+date: 2026-09-30
+description: "Woodinville Straight Bourbon, from Woodinville and Quincy: the Sammamish valley's ice, river and people, from the willow people to the wineries. Part of a Washington Wild auction lot."
 title: Woodinville Straight Bourbon (Aged 6 Years)
 place: Woodinville and Quincy
 bottle: Woodinville Straight Bourbon Whiskey, Aged 6 Years, 750ml

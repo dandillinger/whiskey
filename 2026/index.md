@@ -2,6 +2,9 @@
 layout: lot
 year: 2026
 draft: false
+date: 2026-09-30
+og_image: /assets/img/2026/lot-og.jpg
+og_image_alt: Three Washington landscapes side by side - Puget Sound at Discovery Park, ponderosa pines near Spokane, Mount Index through redcedar and hemlock
 title: Washington Whiskeys
 tab_title: 2026 Lot
 place_line: Three Washington whiskeys, three conservation stories

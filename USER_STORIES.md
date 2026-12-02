@@ -2,7 +2,7 @@
 
 **Repo key:** whiskey · **Next free ID:** US-019 · **Format:** ~/Projects/projects/standards/STORIES.md · **Finished marathons:** `USER_STORIES_DONE.md`
 **Status as of 2026-12-02:** Marathon 4 (discoverability) opened (Dan, 2026-12-02), next US-013. The move out of iCloud (Marathons 1–3, US-001 to US-012) finished 10/21/2026 and is in [`USER_STORIES_DONE.md`](USER_STORIES_DONE.md). The 2026 site build was tracked in maindesk Marathons 31 and 56; discoverability work lives here. Copy and research live in `wawild/writing/`.
-- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 0/6 done, next US-013; part of the dandillinger.com sites launch (projects Marathon 100)
+- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 0/6 done, paused 2026-12-02 (edits local, unbuilt); next a local build; part of the dandillinger.com sites launch (projects Marathon 100)
 
 **Legend:** 📋 Queue · 🚧 In progress · ✅ Done · ❌ Dropped · ⏸ Deferred · ➡️ Moved
 
@@ -27,6 +27,8 @@
 ## Marathon 4 — Discoverability: search, link previews and AI readers 📋 Queue
 
 **Opened 2026-12-02 (Dan):** the fixes listed for this site in the blog plan (`dan-dillinger-blog/docs/toolchain-overview.md`: alt text, sitemap, robots.txt, linked sources, byline and date on bottle pages), written as stories. The site stays a simple Jekyll site on GitHub Pages; no move to Astro. The blog (dan-dillinger-blog) is the model: its US-4, US-5 and US-22 did the same work there. **Checked live 2026-12-02:** `/robots.txt` and `/sitemap.xml` return 404; pages have a title and, where set, a description, but no canonical, Open Graph or structured data; hero and bottle images carry `alt=""` although `hero_alt` exists in the front matter; drafts already get `noindex` (maindesk:US-284). The separate AI discoverability audit the plan mentions was not found. **Runs:** autonomous, except Dan's 🔑 steps and his approval of alt text and source links; nothing is pushed without Dan's go (a push to `main` publishes). Dan writes the prose; sessions never edit it.
+
+**Progress (marathon):** (2026-12-02) Started, then paused by Dan the same day. Edited locally, **not built or checked, not pushed**: `_config.yml` (`url`, `author`, `og_image`, `jekyll-sitemap`), `robots.txt`, `_layouts/default.html` (description fallback, canonical, Open Graph, Twitter tags), `_includes/jsonld.html` (Article, CollectionPage, WebSite), a byline with date on bottle pages (`_layouts/bottle.html`, `assets/style.css`), `date: 2026-09-30` and drafted `description`s on the 2026 pages (Dan approves), 1200×630 preview images with no metadata (`assets/img/2026/*-og.jpg`, `lot-og.jpg`, `assets/img/og.jpg`), `sitemap: false` in `_template/`, README step 4. **Finding (US-015):** the hero photos are decorative backdrops (`aria-hidden`), so their `alt=""` is correct as markup; `hero_alt` is now used for the link preview's `og:image:alt`. **Blocked:** a local Jekyll build needs Ruby 3 (the system Ruby is 2.6; `brew install ruby` stalled behind another `brew` process; Docker isn't running). Next: build with Ruby 3 or Docker and check the output before Dan's go to push; US-017 (sources) not started.
 
 ### US-013 — robots.txt and a sitemap
 **Status:** 📋 Queue
