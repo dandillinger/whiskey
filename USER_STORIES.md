@@ -2,7 +2,7 @@
 
 **Repo key:** whiskey · **Next free ID:** US-019 · **Format:** ~/Projects/projects/standards/STORIES.md · **Finished marathons:** `USER_STORIES_DONE.md`
 **Status as of 2026-12-02:** Marathon 4 (discoverability) opened (Dan, 2026-12-02), next US-013. The move out of iCloud (Marathons 1–3, US-001 to US-012) finished 10/21/2026 and is in [`USER_STORIES_DONE.md`](USER_STORIES_DONE.md). The 2026 site build was tracked in maindesk Marathons 31 and 56; discoverability work lives here. Copy and research live in `wawild/writing/`.
-- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 0/6 done, paused 2026-12-02 (edits local, unbuilt); next a local build; part of the dandillinger.com sites launch (projects Marathon 100)
+- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 1/6 done; built and checked locally 2026-12-02; waiting on Dan (descriptions, alt decision, go to push), then US-017; part of the dandillinger.com sites launch (projects Marathon 100)
 
 **Legend:** 📋 Queue · 🚧 In progress · ✅ Done · ❌ Dropped · ⏸ Deferred · ➡️ Moved
 
@@ -28,10 +28,10 @@
 
 **Opened 2026-12-02 (Dan):** the fixes listed for this site in the blog plan (`dan-dillinger-blog/docs/toolchain-overview.md`: alt text, sitemap, robots.txt, linked sources, byline and date on bottle pages), written as stories. The site stays a simple Jekyll site on GitHub Pages; no move to Astro. The blog (dan-dillinger-blog) is the model: its US-4, US-5 and US-22 did the same work there. **Checked live 2026-12-02:** `/robots.txt` and `/sitemap.xml` return 404; pages have a title and, where set, a description, but no canonical, Open Graph or structured data; hero and bottle images carry `alt=""` although `hero_alt` exists in the front matter; drafts already get `noindex` (maindesk:US-284). The separate AI discoverability audit the plan mentions was not found. **Runs:** autonomous, except Dan's 🔑 steps and his approval of alt text and source links; nothing is pushed without Dan's go (a push to `main` publishes). Dan writes the prose; sessions never edit it.
 
-**Progress (marathon):** (2026-12-02) Started, then paused by Dan the same day. Edited locally, **not built or checked, not pushed**: `_config.yml` (`url`, `author`, `og_image`, `jekyll-sitemap`), `robots.txt`, `_layouts/default.html` (description fallback, canonical, Open Graph, Twitter tags), `_includes/jsonld.html` (Article, CollectionPage, WebSite), a byline with date on bottle pages (`_layouts/bottle.html`, `assets/style.css`), `date: 2026-09-30` and drafted `description`s on the 2026 pages (Dan approves), 1200×630 preview images with no metadata (`assets/img/2026/*-og.jpg`, `lot-og.jpg`, `assets/img/og.jpg`), `sitemap: false` in `_template/`, README step 4. **Finding (US-015):** the hero photos are decorative backdrops (`aria-hidden`), so their `alt=""` is correct as markup; `hero_alt` is now used for the link preview's `og:image:alt`. **Blocked:** a local Jekyll build needs Ruby 3 (the system Ruby is 2.6; `brew install ruby` stalled behind another `brew` process; Docker isn't running). Next: build with Ruby 3 or Docker and check the output before Dan's go to push; US-017 (sources) not started.
+**Progress (marathon):** (2026-12-02) Started, then paused by Dan the same day. Edited locally, **not built or checked, not pushed**: `_config.yml` (`url`, `author`, `og_image`, `jekyll-sitemap`), `robots.txt`, `_layouts/default.html` (description fallback, canonical, Open Graph, Twitter tags), `_includes/jsonld.html` (Article, CollectionPage, WebSite), a byline with date on bottle pages (`_layouts/bottle.html`, `assets/style.css`), `date: 2026-09-30` and drafted `description`s on the 2026 pages (Dan approves), 1200×630 preview images with no metadata (`assets/img/2026/*-og.jpg`, `lot-og.jpg`, `assets/img/og.jpg`), `sitemap: false` in `_template/`, README step 4. **Finding (US-015):** the hero photos are decorative backdrops (`aria-hidden`), so their `alt=""` is correct as markup; `hero_alt` is now used for the link preview's `og:image:alt`. Unblocked the same day: Homebrew Ruby 4.0 installed (Dan's go), Jekyll 3.10 in the scratchpad; built and checked (see each story).
 
 ### US-013 — robots.txt and a sitemap
-**Status:** 📋 Queue
+**Status:** 🚧 In progress (built; live check after Dan's go to push)
 **Epic:** epic:willow
 **Runs:** autonomous
 **Depends on:** —
@@ -42,8 +42,10 @@
 - [ ] A sitemap from `jekyll-sitemap` (allowed on GitHub Pages), listing published pages only: drafts and the `print/` and `qr/` folders left out. **Verify:** a local `jekyll build` shows `sitemap.xml` without drafts
 - [ ] `robots.txt` allows all crawlers, naming GPTBot, ClaudeBot and PerplexityBot, and points at the sitemap. **Verify:** `curl https://whiskey.dandillinger.com/robots.txt` after Dan's go to push
 
+**Progress:** (2026-12-02) Built locally 2026-12-02 with Jekyll 3.10 (GitHub Pages' version) on Homebrew Ruby 4.0, gems in the session scratchpad; nothing in the repo. `jekyll-sitemap` in `_config.yml` (with `url`); the sitemap lists the five published pages (home, `/2026/`, three bottles); drafts are kept out by `sitemap: false`, now in `_template/` and README step 4; `print/` is excluded from the build and `qr/` images aren't listed. `robots.txt` allows all, names GPTBot, ClaudeBot and PerplexityBot, points at the sitemap.
+
 ### US-014 — Head tags: description, canonical, link previews
-**Status:** 📋 Queue
+**Status:** 🚧 In progress (waiting on Dan: descriptions, go to push)
 **Epic:** epic:willow
 **Runs:** autonomous; Dan approves each description
 **Depends on:** —
@@ -56,8 +58,10 @@
 - [ ] A 1200×630 preview image per page, cropped from its hero (`hero_position`), committed beside the existing sizes; location metadata stripped. **Verify:** `sips` shows 1200×630; `exiftool -gps:all` (or an equivalent check) finds nothing
 - [ ] After Dan's go to push: LinkedIn's Post Inspector shows the card for one bottle page. **Verify:** screenshot in Progress
 
+**Progress:** (2026-12-02) Built locally 2026-12-02 with Jekyll 3.10 (GitHub Pages' version) on Homebrew Ruby 4.0, gems in the session scratchpad; nothing in the repo. Hand-written tags in `_layouts/default.html` (no `jekyll-seo-tag`: fewer moving parts, and the hero-derived preview image needs custom logic): description (the site's when a page has none), canonical, Open Graph (type article on bottle pages, website elsewhere), image 1200×630 with width, height and alt, article times, Twitter card. Preview images made from each hero at its `hero_position` (`assets/img/2026/<slug>-og.jpg`, 163–321 KB), and a three-photo strip for the lot and home pages (`lot-og.jpg`, `assets/img/og.jpg`); saved without metadata (checked: no EXIF). All five built pages checked: canonical, description, preview image present. **Descriptions drafted for Dan's approval** (bottle pages; the lot page kept its own): Westland "…how ice shaped Puget Sound, the Cedar River's clean water, and the way home for salmon"; Dry Fly "…the ecosystems on the drive into town, the Ice Age floods, and the Spokane River"; Woodinville "…the Sammamish valley's ice, river and people, from the willow people to the wineries". LinkedIn Post Inspector after the push.
+
 ### US-015 — Alt text on every photo
-**Status:** 📋 Queue
+**Status:** 🚧 In progress (decision for Dan)
 **Epic:** epic:willow
 **Runs:** autonomous; Dan approves the wording
 **Depends on:** —
@@ -69,8 +73,10 @@
 - [ ] Missing `hero_alt` values drafted for Dan's approval. **Verify:** Dan's approval in Progress
 - [ ] Words stay in text, never only in an image (the auction card in `print/` aside). **Verify:** Progress
 
+**Progress:** (2026-12-02) **Decision proposed:** the hero photos are backdrops behind the text (`aria-hidden`), and the sibling thumbnails sit inside links that already name the bottle and place, so `alt=""` is the correct markup for both; describing them would make screen readers repeat or interrupt. Each `hero_alt` (all three exist, Dan's wording) is now used where a description is read: `og:image:alt`, `twitter:image:alt`. No content photo without alt on the built pages. Dan agrees or asks for alt on the thumbnails.
+
 ### US-016 — Byline, dates and structured data on bottle pages
-**Status:** 📋 Queue
+**Status:** ✅ Done (2026-12-02; live after Dan's go to push)
 **Epic:** epic:willow
 **Runs:** autonomous
 **Depends on:** US-014
@@ -81,6 +87,9 @@
 - [ ] A byline (Dan Dillinger, linking https://dandillinger.com) and a published date on each bottle page (`date` in front matter; an `updated` date when a page changes), styled to fit the year's design. **Verify:** the built pages
 - [ ] JSON-LD `Article` on bottle pages (headline, description, author as Person with url, datePublished, dateModified, image) and `CollectionPage` or `WebSite` on the year and home pages. **Verify:** the JSON parses
 - [ ] The author link agrees with the blog's (`https://dandillinger.com`), so the sites describe one person. **Verify:** grep
+
+**Progress:** (2026-12-02) Built locally 2026-12-02 with Jekyll 3.10 (GitHub Pages' version) on Homebrew Ruby 4.0, gems in the session scratchpad; nothing in the repo. Byline under the place line on bottle pages: "By Dan Dillinger · September 30, 2026" (`date: 2026-09-30`, the day the pages went live per git: "published" commits 2026-09-30; an `updated` date shows when set), linking dandillinger.com; small and muted (`assets/style.css`). `_includes/jsonld.html`: `Article` on bottle pages (headline, description, image, dates, author and publisher Dan Dillinger → https://dandillinger.com, part of the lot, about the bottle), `CollectionPage` on `/2026/` listing the bottles, `WebSite` on the home page; all parse. The author name and URL match the blog's.
+**Outcome:** (2026-12-02) Bottle pages carry a byline, dates and structured data.
 
 ### US-017 — Sources linked for figures and claims
 **Status:** 📋 Queue
