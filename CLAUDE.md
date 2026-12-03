@@ -17,6 +17,7 @@ in `USER_STORIES.md` (repo key `whiskey`) and its finished marathons in `USER_ST
 - A push to `main` publishes the site. Don't push unless Dan says so.
 - Site and DNS work is tracked in maindesk Marathon 31; a DNS change is a 🔑 step that is Dan's.
 - Don't rename a year's slugs after its card is printed.
+- Images follow projects `standards/WEB-PAGES.md` §1: content photos described; backdrops and thumbnails inside named links `alt=""`, their description kept in `hero_alt` for link previews.
 
 ## Security
 

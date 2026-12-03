@@ -2,7 +2,7 @@
 
 **Repo key:** whiskey · **Next free ID:** US-019 · **Format:** ~/Projects/projects/standards/STORIES.md · **Finished marathons:** `USER_STORIES_DONE.md`
 **Status as of 2026-12-02:** Marathon 4 (discoverability) opened (Dan, 2026-12-02), next US-013. The move out of iCloud (Marathons 1–3, US-001 to US-012) finished 10/21/2026 and is in [`USER_STORIES_DONE.md`](USER_STORIES_DONE.md). The 2026 site build was tracked in maindesk Marathons 31 and 56; discoverability work lives here. Copy and research live in `wawild/writing/`.
-- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 1/6 done; built and checked locally 2026-12-02; waiting on Dan (descriptions, alt decision, go to push), then US-017; part of the dandillinger.com sites launch (projects Marathon 100)
+- Marathon 4 — Discoverability: search, link previews and AI readers (`epic:willow`): 2/6 done; built and checked locally; descriptions approved 2026-12-03; waiting on Dan's go to push, then US-017; part of the dandillinger.com sites launch (projects Marathon 100)
 
 **Legend:** 📋 Queue · 🚧 In progress · ✅ Done · ❌ Dropped · ⏸ Deferred · ➡️ Moved
 
@@ -39,13 +39,13 @@
 **As** Dan **I want** search engines and AI crawlers told what's here **so that** every bottle page is found
 
 **Acceptance criteria:**
-- [ ] A sitemap from `jekyll-sitemap` (allowed on GitHub Pages), listing published pages only: drafts and the `print/` and `qr/` folders left out. **Verify:** a local `jekyll build` shows `sitemap.xml` without drafts
+- [x] A sitemap from `jekyll-sitemap` (allowed on GitHub Pages), listing published pages only: drafts and the `print/` and `qr/` folders left out. **Verify:** a local `jekyll build` shows `sitemap.xml` without drafts
 - [ ] `robots.txt` allows all crawlers, naming GPTBot, ClaudeBot and PerplexityBot, and points at the sitemap. **Verify:** `curl https://whiskey.dandillinger.com/robots.txt` after Dan's go to push
 
 **Progress:** (2026-12-02) Built locally 2026-12-02 with Jekyll 3.10 (GitHub Pages' version) on Homebrew Ruby 4.0, gems in the session scratchpad; nothing in the repo. `jekyll-sitemap` in `_config.yml` (with `url`); the sitemap lists the five published pages (home, `/2026/`, three bottles); drafts are kept out by `sitemap: false`, now in `_template/` and README step 4; `print/` is excluded from the build and `qr/` images aren't listed. `robots.txt` allows all, names GPTBot, ClaudeBot and PerplexityBot, points at the sitemap.
 
 ### US-014 — Head tags: description, canonical, link previews
-**Status:** 🚧 In progress (waiting on Dan: descriptions, go to push)
+**Status:** 🚧 In progress (waiting on Dan's go to push; LinkedIn check after)
 **Epic:** epic:willow
 **Runs:** autonomous; Dan approves each description
 **Depends on:** —
@@ -53,15 +53,16 @@
 **As** Dan **I want** each page to say what it is to search engines and to LinkedIn or Facebook when shared **so that** a shared bottle page shows its title, a line and its photo
 
 **Acceptance criteria:**
-- [ ] Every published page has a `description` in front matter, drafted for Dan's approval. **Verify:** grep `description:` in each page
-- [ ] `_layouts/default.html` adds canonical, Open Graph (`og:title`, `og:description`, `og:url`, `og:type`, `og:image` with width, height and alt) and Twitter card tags, by hand or with `jekyll-seo-tag`; Progress says which and why. **Verify:** the built pages
-- [ ] A 1200×630 preview image per page, cropped from its hero (`hero_position`), committed beside the existing sizes; location metadata stripped. **Verify:** `sips` shows 1200×630; `exiftool -gps:all` (or an equivalent check) finds nothing
+- [x] Every published page has a `description` in front matter, drafted for Dan's approval. **Verify:** grep `description:` in each page
+- [x] `_layouts/default.html` adds canonical, Open Graph (`og:title`, `og:description`, `og:url`, `og:type`, `og:image` with width, height and alt) and Twitter card tags, by hand or with `jekyll-seo-tag`; Progress says which and why. **Verify:** the built pages
+- [x] A 1200×630 preview image per page, cropped from its hero (`hero_position`), committed beside the existing sizes; location metadata stripped. **Verify:** `sips` shows 1200×630; `exiftool -gps:all` (or an equivalent check) finds nothing
 - [ ] After Dan's go to push: LinkedIn's Post Inspector shows the card for one bottle page. **Verify:** screenshot in Progress
 
 **Progress:** (2026-12-02) Built locally 2026-12-02 with Jekyll 3.10 (GitHub Pages' version) on Homebrew Ruby 4.0, gems in the session scratchpad; nothing in the repo. Hand-written tags in `_layouts/default.html` (no `jekyll-seo-tag`: fewer moving parts, and the hero-derived preview image needs custom logic): description (the site's when a page has none), canonical, Open Graph (type article on bottle pages, website elsewhere), image 1200×630 with width, height and alt, article times, Twitter card. Preview images made from each hero at its `hero_position` (`assets/img/2026/<slug>-og.jpg`, 163–321 KB), and a three-photo strip for the lot and home pages (`lot-og.jpg`, `assets/img/og.jpg`); saved without metadata (checked: no EXIF). All five built pages checked: canonical, description, preview image present. **Descriptions drafted for Dan's approval** (bottle pages; the lot page kept its own): Westland "…how ice shaped Puget Sound, the Cedar River's clean water, and the way home for salmon"; Dry Fly "…the ecosystems on the drive into town, the Ice Age floods, and the Spokane River"; Woodinville "…the Sammamish valley's ice, river and people, from the willow people to the wineries". LinkedIn Post Inspector after the push.
+(2026-12-03) Dan approved the three descriptions as drafted.
 
 ### US-015 — Alt text on every photo
-**Status:** 🚧 In progress (decision for Dan)
+**Status:** ✅ Done (2026-12-03; live after Dan's go to push)
 **Epic:** epic:willow
 **Runs:** autonomous; Dan approves the wording
 **Depends on:** —
@@ -69,11 +70,13 @@
 **As** Dan **I want** each photo described **so that** screen readers, search engines and AI readers know what it shows
 
 **Acceptance criteria:**
-- [ ] The hero include and the lot page's bottle cards use the page's `hero_alt` instead of `alt=""`, unless a photo is purely decorative and the same thing is said in text beside it; Progress lists each decision. **Verify:** the built pages have no `alt=""` on a content photo
-- [ ] Missing `hero_alt` values drafted for Dan's approval. **Verify:** Dan's approval in Progress
-- [ ] Words stay in text, never only in an image (the auction card in `print/` aside). **Verify:** Progress
+- [x] The hero include and the lot page's bottle cards use the page's `hero_alt` instead of `alt=""`, unless a photo is purely decorative and the same thing is said in text beside it; Progress lists each decision. **Verify:** the built pages have no `alt=""` on a content photo
+- [x] Missing `hero_alt` values drafted for Dan's approval. **Verify:** Dan's approval in Progress
+- [x] Words stay in text, never only in an image (the auction card in `print/` aside). **Verify:** Progress
 
 **Progress:** (2026-12-02) **Decision proposed:** the hero photos are backdrops behind the text (`aria-hidden`), and the sibling thumbnails sit inside links that already name the bottle and place, so `alt=""` is the correct markup for both; describing them would make screen readers repeat or interrupt. Each `hero_alt` (all three exist, Dan's wording) is now used where a description is read: `og:image:alt`, `twitter:image:alt`. No content photo without alt on the built pages. Dan agrees or asks for alt on the thumbnails.
+(2026-12-03) Dan agreed ("sounds good; let's capture this approach as policy"): written for every site as projects `standards/WEB-PAGES.md` §1 (projects:US-389).
+**Outcome:** (2026-12-03) Photos described where they're read; the rule is now a standard.
 
 ### US-016 — Byline, dates and structured data on bottle pages
 **Status:** ✅ Done (2026-12-02; live after Dan's go to push)
